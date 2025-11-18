@@ -1,0 +1,430 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    color: #2b2b2b;
+}
+
+/* HEADER */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    padding: 18px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0,0,0,0.35);
+    color: white;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.top-nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 300;
+    transition: 0.3s;
+}
+
+    .top-nav a:hover {
+        opacity: 0.7;
+    }
+
+/* HERO */
+.hero {
+    background-image: url("Images/restoran.png");
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .hero h1 {
+        color: white;
+        font-size: 64px;
+        text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+        font-family: "Cormorant Garamond", serif;
+        text-transform: uppercase;
+    }
+
+/* MENU SECTION */
+.menu-section {
+    background: #111;
+    color: white;
+    padding: 100px 40px;
+    text-align: center;
+}
+
+    .menu-section h2 {
+        font-size: 46px;
+        margin-bottom: 28px;
+        font-family: "Cormorant Garamond", serif;
+    }
+
+.menu-grid {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* LOGIN BLOCK */
+.login-block {
+    max-width: 420px;
+    margin: 90px auto;
+    padding: 32px;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0 6px 28px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+    .login-block h2 {
+        font-family: "Cormorant Garamond";
+        font-size: 36px;
+        margin-bottom: 20px;
+    }
+
+    .login-block input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .login-block button {
+        width: 100%;
+        padding: 12px;
+        background: #111;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+        .login-block button:hover {
+            background: #333;
+        }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+/* MENU SECTION */
+.menu-section {
+    background: #111;
+    color: white;
+    padding: 100px 40px 60px;
+    text-align: center;
+}
+
+    .menu-section h2 {
+        font-size: 46px;
+        margin-bottom: 24px;
+        font-family: "Cormorant Garamond", serif;
+    }
+
+/* CATEGORY BUTTONS */
+.menu-categories {
+    display: inline-flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+    .menu-categories button {
+        background: transparent;
+        color: #f8f2e7;
+        border: 1px solid rgba(248,242,231,0.15);
+        padding: 10px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .menu-categories button.active {
+            background: #f8f2e7;
+            color: #111;
+            border-color: rgba(248,242,231,0.9);
+        }
+
+/* GRID ДЛЯ СТРАВ (порожній, але для майбутніх карточок) */
+.menu-grid {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+    justify-items: stretch;
+    text-align: left;
+}
+
+/* CARD (меню-елемент, поки порожній) */
+.menu-item {
+    background: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s, box-shadow .18s;
+}
+
+    .menu-item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+    }
+
+    .menu-item img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+        display: block;
+    }
+
+.menu-text {
+    padding: 16px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+    .menu-text h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 22px;
+        margin-bottom: 8px;
+        color: #f8f2e7;
+    }
+
+    .menu-text p {
+        margin-bottom: 12px;
+        color: rgba(248,242,231,0.85);
+        line-height: 1.3;
+        font-size: 14px;
+        flex: 1;
+    }
+
+.menu-price {
+    padding: 0 18px 18px;
+    color: #c59d5f;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+/* Сховати елемент за категорією */
+.menu-item.hidden {
+    display: none !important;
+}
+/* Картки меню */
+.menu-item img {
+    width: 100%; /* фото займає всю ширину картки */
+    aspect-ratio: 5 / 3; /* співвідношення 5:3 */
+    object-fit: cover; /* обрізає фото по центру без спотворення */
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.2s;
+}
+
+/* Hover ефект */
+.menu-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Адаптивність для середніх екранів */
+@media (max-width: 1200px) {
+    .menu-item img {
+        aspect-ratio: 5 / 3; /* зберігаємо співвідношення */
+    }
+}
+
+/* Адаптивність для маленьких екранів */
+@media (max-width: 768px) {
+    .menu-item img {
+        aspect-ratio: 5 / 3;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-item img {
+        aspect-ratio: 5 / 3;
+    }
+}
+/* ==== МОДАЛЬНІ ВІКНА ==== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(3px);
+}
+
+.modal-content {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    margin: 8% auto;
+    padding: 40px 35px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.3);
+    text-align: center;
+    position: relative;
+    color: #fff;
+}
+
+    .modal-content h2 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 32px;
+        margin-bottom: 25px;
+        color: #fff;
+        letter-spacing: 1px;
+    }
+
+    .modal-content input {
+        width: 100%;
+        padding: 14px 16px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.4);
+        font-size: 15px;
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+        transition: all 0.3s ease;
+    }
+
+        .modal-content input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .modal-content input:focus {
+            outline: none;
+            border-color: #c5a47e;
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 0 8px rgba(197,164,126,0.5);
+        }
+
+    .modal-content button {
+        width: 100%;
+        padding: 14px;
+        border-radius: 8px;
+        border: none;
+        background: #c5a47e;
+        color: #fff;
+        font-weight: 600;
+        font-size: 16px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .modal-content button:hover {
+            background: #a88c66;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+    .modal-content .message {
+        margin-top: 12px;
+        font-size: 14px;
+        color: #ffaaaa;
+        min-height: 18px;
+    }
+
+    .modal-content .switch a {
+        color: #fff;
+        text-decoration: underline;
+        font-weight: 500;
+    }
+
+        .modal-content .switch a:hover {
+            color: #c5a47e;
+        }
+/* === MENU CATEGORIES === */
+.menu-categories {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+    .menu-categories button {
+        position: relative;
+        padding: 10px 25px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #333;
+        background: rgba(255,255,255,0.6);
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.4s ease;
+        overflow: hidden;
+    }
+
+        .menu-categories button::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 300%;
+            height: 300%;
+            background: rgba(197,164,126,0.2);
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+            z-index: 0;
+            opacity: 0;
+        }
+
+        .menu-categories button:hover::before {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .menu-categories button:hover {
+            color: #fff;
+            background: rgba(197,164,126,0.8);
+        }
+
+        .menu-categories button.active {
+            background: #c5a47e;
+            color: #fff;
+        }
+
+        .menu-categories button span {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Плавна підсвітка нижньої смуги */
+        .menu-categories button.active::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 50%;
+            height: 4px;
+            background: #fff;
+            border-radius: 2px;
+            transform: translateX(-50%);
+            transition: all 0.3s ease;
+        }

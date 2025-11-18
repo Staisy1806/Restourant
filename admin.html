@@ -1,0 +1,192 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Сакартвело</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: "Montserrat", sans-serif;
+            background: url('Images/fon.jfif') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+
+            /* Напівпрозорий затемнюючий шар поверх фону */
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.45);
+                z-index: -1;
+            }
+
+        .container {
+            max-width: 800px;
+            margin: 80px auto;
+            background: rgba(255, 255, 255, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h1 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 42px;
+            font-weight: 600;
+            text-align: center;
+            color: #2b2b2b;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        p.subtitle {
+            text-align: center;
+            font-size: 16px;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+            margin-bottom: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 12px;
+            text-align: center;
+        }
+
+        th {
+            background: rgba(255,255,255,0.15);
+            color: #f2f2f2;
+        }
+
+        td.editable {
+            background: rgba(255,255,255,0.05);
+        }
+
+        button {
+            background: #c5a47e;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+            button:hover {
+                background: #a88c66;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+            }
+
+        .message {
+            text-align: center;
+            font-weight: 500;
+            margin-top: 15px;
+        }
+
+        a.back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+            a.back:hover {
+                color: #c5a47e;
+            }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Панель адміністратора</h1>
+        <p class="subtitle">Тут можна редагувати меню ресторану (тільки опис і ціну)</p>
+
+        <table id="menu-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Назва страви</th>
+                    <th>Опис</th>
+                    <th>Ціна (₴)</th>
+                    <th>Зберегти</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <a href="/" class="back">← На головну</a>
+    </div>
+
+    <script>
+        const tableBody = document.querySelector("#menu-table tbody");
+
+        async function loadMenu() {
+            const res = await fetch("/menu");
+            const data = await res.json();
+            tableBody.innerHTML = "";
+
+            data.forEach(dish => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                        <td>${dish.id}</td>
+                        <td>${dish.title}</td>
+                        <td contenteditable="true" class="editable desc">${dish.description}</td>
+                        <td contenteditable="true" class="editable price">${dish.price}</td>
+                        <td><button onclick="saveDish(${dish.id})">💾</button></td>
+                    `;
+                tableBody.appendChild(row);
+
+                const priceCell = row.querySelector(".price");
+                priceCell.addEventListener("input", () => {
+                    const clean = priceCell.textContent.replace(/[^0-9]/g, '');
+                    priceCell.textContent = clean;
+                });
+            });
+        }
+
+        async function saveDish(id) {
+            const row = Array.from(tableBody.children).find(r => r.firstElementChild.textContent == id);
+            if (!row) return;
+
+            const description = row.querySelector(".desc").textContent.trim();
+            const price = row.querySelector(".price").textContent.trim();
+
+            if (!price || isNaN(price)) {
+                alert("Ціна повинна бути числом!");
+                return;
+            }
+
+            await fetch(`/menu/${id}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ description, price })
+            });
+
+            alert("Зміни збережено!");
+        }
+
+        loadMenu();
+    </script>
+</body>
+</html>

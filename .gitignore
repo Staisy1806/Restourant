@@ -1,0 +1,10 @@
+# Node.js
+node_modules/
+package-lock.json
+
+# Visual Studio
+.vs/
+
+# ־ׁ ³ עטלקאסמג³ פאיכט
+.DS_Store
+Thumbs.db

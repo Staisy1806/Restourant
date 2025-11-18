@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant — Сакартвело</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Restaurant</div>
+        <nav class="top-nav">
+            <a href="#hero">Головна</a>
+            <a href="#" id="show-login">Вхід</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <h1>Ласкаво просимо</h1>
+    </section>
+
+    <!-- MENU SECTION -->
+    <section class="menu-section" id="menu">
+        <h2>Меню</h2>
+        <div class="menu-categories">
+            <button class="active" data-category="food">Страви</button>
+            <button data-category="drinks">Напої</button>
+            <button data-category="desserts">Десерти</button>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <!-- MODAL LOGIN -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <h2>Вхід</h2>
+            <input type="text" id="login-username" placeholder="Логін" required>
+            <input type="password" id="login-password" placeholder="Пароль" required>
+            <button id="login-button">Увійти</button>
+            <p id="login-message" class="message"></p>
+            <p class="switch"><a href="#" id="show-register">Не маєте акаунта? Реєстрація</a></p>
+        </div>
+    </div>
+
+    <!-- MODAL REGISTER -->
+    <div class="modal" id="register-modal">
+        <div class="modal-content">
+            <h2>Реєстрація</h2>
+            <input type="text" id="register-name" placeholder="Ім'я" required>
+            <input type="email" id="register-email" placeholder="Email" required>
+            <input type="text" id="register-username" placeholder="Логін" required>
+            <input type="password" id="register-password" placeholder="Пароль" required>
+            <button id="register-button">Зареєструватися</button>
+            <p id="register-message" class="message"></p>
+            <p class="switch"><a href="#" id="back-to-login">Вже є акаунт? Вхід</a></p>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
