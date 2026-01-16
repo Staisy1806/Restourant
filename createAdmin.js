@@ -12,7 +12,7 @@ const db = new Pool({
 async function createAdmin() {
     try {
         const password = 'admin1234';
-        const hash = await bcrypt.hash(password, 10); // генеруємо правильний хеш
+        const hash = await bcrypt.hash(password, 10);
 
         // Видаляємо старого admin, якщо є
         await db.query("DELETE FROM users WHERE login=$1", ['admin']);

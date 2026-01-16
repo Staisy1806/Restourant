@@ -4,13 +4,13 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 const { Pool } = require('pg');
 const path = require('path');
-const bcrypt = require('bcryptjs');  // <--- ВАЖЛИВО!
+const bcrypt = require('bcryptjs');
 
 // ===================== СТВОРЮЄМО APP =====================
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
-app.use(express.static(__dirname)); // для картинок, css, js
+app.use(express.static(__dirname));
 
 // ===================== ПІДКЛЮЧЕННЯ ДО БАЗИ =====================
 const db = new Pool({
@@ -111,13 +111,11 @@ app.post("/register", async (req, res) => {
 app.post("/login", async (req, res) => {
     let { login, password } = req.body;
 
-    // ===== Перевірка пустих =====
     if (!login || !password) {
         console.log("LOGIN або PASSWORD порожні!");
         return res.status(400).json({ message: "Заповніть логін та пароль!" });
     }
 
-    // чистка пробілів
     login = login.trim();
     password = password.trim();
 
@@ -131,10 +129,8 @@ app.post("/login", async (req, res) => {
 
         const user = usr.rows[0];
 
-        // очищаємо хеш у випадку пробілів/переносів
         const hashedPassword = user.password.replace(/\s/g, '');
 
-        // debug
         console.log("LOGIN:", login);
         console.log("PASSWORD INPUT:", `'${password}'`);
         console.log("PASSWORD DB:", `'${hashedPassword}'`);
@@ -155,25 +151,48 @@ app.post("/login", async (req, res) => {
     }
 });
 
-// ===================== БРОНЮВАННЯ =====================
 app.post("/booking", async (req, res) => {
-    const { name, email, guests, date, time } = req.body;
-
-    if (!name || !email || !guests || !date || !time)
-        return res.status(400).json({ message: "Заповніть всі поля!" });
-
     try {
-        await db.query(
-            "INSERT INTO bookings(name,email,guests,date,time) VALUES ($1,$2,$3,$4,$5)",
-            [name, email, guests, date, time]
+        let { name, email, guests, phone, booking_time } = req.body;
+
+        if (!name || !email || !guests || !booking_time)
+            return res.status(400).json({ message: "Заповніть всі обов'язкові поля!" });
+
+        name = name.trim();
+        email = email.trim();
+        phone = phone ? phone.trim() : "";
+
+        if (name.length < 2) return res.status(400).json({ message: "Ім'я має містити мінімум 2 символи" });
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ message: "Некоректний email" });
+        if (phone && !/^[0-9+\-\s()]{7,20}$/.test(phone)) return res.status(400).json({ message: "Некоректний номер телефону" });
+
+        const guestsNum = Number(guests);
+        if (isNaN(guestsNum) || guestsNum < 1 || guestsNum > 20)
+            return res.status(400).json({ message: "Кількість гостей має бути від 1 до 20" });
+
+        const bookingTime = new Date(booking_time);
+        if (isNaN(bookingTime)) return res.status(400).json({ message: "Некоректна дата або час" });
+
+        const now = new Date();
+        if (bookingTime < now) return res.status(400).json({ message: "Не можна бронювати на минулий час" });
+
+        const hours = bookingTime.getHours();
+        const minutes = bookingTime.getMinutes();
+        if (hours < 9 || hours > 22 || (hours === 22 && minutes > 0))
+            return res.status(400).json({ message: "Бронювання можливе з 09:00 до 22:00" });
+
+        const result = await db.query(
+            "INSERT INTO bookings(name,email,guests,phone,booking_time) VALUES ($1,$2,$3,$4,$5) RETURNING *",
+            [name, email, guestsNum, phone || null, bookingTime]
         );
-        res.json({ message: "Бронювання успішне!" });
+
+        res.json({ message: "Бронювання успішне!", booking: result.rows[0] });
+
     } catch (err) {
-        console.error(err);
+        console.error("DB ERROR:", err);
         res.status(500).json({ message: "Помилка сервера" });
     }
 });
-
 // ===================== ЗАПУСК СЕРВЕРА =====================
 const PORT = 3000;
 app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));

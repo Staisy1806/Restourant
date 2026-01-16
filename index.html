@@ -6,8 +6,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restaurant — Сакартвело</title>
     <link rel="stylesheet" href="style.css">
+    <script src="main.js"></script>
 </head>
 <body>
     <header>
@@ -15,21 +15,93 @@
         <nav class="top-nav">
             <a href="#hero">Головна</a>
             <a href="#" id="show-login">Вхід</a>
+            <a href="#contacts">Контакти</a>
         </nav>
     </header>
 
     <section class="hero" id="hero">
         <h1>Ласкаво просимо</h1>
+        <a href="#menu" class="scroll-down">↓</a>
     </section>
+
+    <div class="photo">
+        <h2>Наші фото ресторану</h2>
+        <div class="photo-grid">
+            <img src="Images/rest.jfif" alt="Грузинський ресторан">
+            <img src="Images/rest1.jfif" alt="Грузинський ресторан">
+            <img src="Images/rest2.jfif" alt="Грузинський ресторан">
+            <img src="Images/rest3.jfif" alt="Грузинський ресторан">
+        </div>
+    </div>
 
     <!-- MENU SECTION -->
     <section class="menu-section" id="menu">
         <h2>Меню</h2>
+
+        <!-- Основні категорії -->
         <div class="menu-categories">
-            <button class="active" data-category="food">Страви</button>
+            <button class="active" data-category="food">Основні страви</button>
+            <button data-category="khachapuri">Хачапурі</button>
+            <button data-category="hinkali">Хінкалі</button>
             <button data-category="drinks">Напої</button>
+            <button data-category="stronger">Щось міцніше</button>
             <button data-category="desserts">Десерти</button>
+            <button data-category="ditu">Дитяче меню</button>
         </div>
+
+        <!-- Підкатегорії для Основних страв -->
+        <div class="menu-categories submenu" data-parent="food">
+            <button data-subcategory="pershe" class="active">Перше</button>
+            <button data-subcategory="druge">Друге</button>
+            <button data-subcategory="garnir">Гарнір</button>
+            <button data-subcategory="hosper">З Хоспера</button>
+            <button data-subcategory="sous">Соуси</button>
+        </div>
+
+        <!-- Підкатегорії для Напоїв -->
+        <div class="menu-categories submenu" data-parent="drinks">
+            <button data-subcategory="hot">Гарячі</button>
+            <button data-subcategory="cold">Холодні</button>
+            <button data-subcategory="alcohol">Алкоголь</button>
+            <button data-subcategory="wine">Вина</button>
+        </div>
+
+        <!-- Вкладені підкатегорії для "Вин" -->
+        <div class="menu-categories submenu nested-submenu" id="wine-submenu" style="display:none;">
+            <button data-subsubcategory="natural" class="active">Натуральне</button>
+            <button data-subsubcategory="sparkling">Ігристе</button>
+            <button data-subsubcategory="white">Біле</button>
+            <button data-subsubcategory="pink">Рожеве</button>
+            <button data-subsubcategory="red">Червоне</button>
+            <button data-subsubcategory="fixed">Кріплене</button>
+        </div>
+
+        <!-- Вкладені підкатегорії для "Напоїв" -->
+        <div class="menu-categories submenu nested-submenu" id="hot-submenu" data-parent="hot" style="display:none;">
+            <button data-subsubcategory="coffee" class="active">Кава</button>
+            <button data-subsubcategory="tea">Чай</button>
+        </div>
+        <!-- Вкладені підкатегорії для "Алкоголю" -->
+        <div class="menu-categories submenu nested-submenu subsubmenu" id="alcohol-submenu" data-parent="alcohol" style="display:none;">
+            <button data-subsubcategory="beer" class="active">Пиво</button>
+            <button data-subsubcategory="cocktails">Коктейлі</button>
+            <button data-subsubcategory="sour">SWEET&SOUR</button>
+            <button data-subsubcategory="fizzy">FIZZY&EASY</button>
+            <button data-subsubcategory="descock">DESSERT COCKTAILS</button>
+            <button data-subsubcategory="mulled">MULLED WINE</button>
+        </div>
+
+        <!-- Підкатегорії для "Щось міцніше" -->
+        <div class="menu-categories submenu" data-parent="stronger">
+            <button data-subcategory="chachae" class="active">Чача</button>
+            <button data-subcategory="gin">Джин</button>
+            <button data-subcategory="rum">Ром</button>
+            <button data-subcategory="whiskey">Віскі</button>
+            <button data-subcategory="tequila">Текіла та Мескаль</button>
+            <button data-subcategory="vodka">Горілка та Коньяк</button>
+            <button data-subcategory="liqueur">Бітер, Лікер та Амаро</button>
+        </div>
+
         <div class="menu-grid" id="menu-grid"></div>
     </section>
 
@@ -58,6 +130,15 @@
             <p class="switch"><a href="#" id="back-to-login">Вже є акаунт? Вхід</a></p>
         </div>
     </div>
-    <script src="main.js"></script>
+
+    <footer id="contacts">
+        <div class="footer-content">
+            <h3>Контакти</h3>
+            <p>📍 м. Київ, вул. Прикладна, 10</p>
+            <p>📞 +380 (99) 123-45-67</p>
+            <p>✉️ restaurant@gmail.com</p>
+            <p class="footer-copy">© 2026 Restaurant — Сакартвело</p>
+        </div>
+    </footer>
 </body>
 </html>
